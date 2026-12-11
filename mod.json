@@ -5,7 +5,8 @@
   },
   "id": "xkdnfh.hanguldash",
   "name": "HangulDash",
-  "version": "v1.0.1",
+  "tags": ["interface", "offline"],
+  "version": "v1.0.2",
   "developer": "xkdnfh",
   "description": "Korean translation for selected Geometry Dash menus.",
   "resources": {

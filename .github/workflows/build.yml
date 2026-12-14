@@ -1,0 +1,72 @@
+name: Build HangulDash
+
+on:
+  push:
+    branches: [main, android-support-v1.0.3]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: Win64
+            os: windows-latest
+          - target: Android64
+            os: ubuntu-latest
+          - target: Android32
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build mod
+        uses: geode-sdk/build-geode-mod@dce36b35e1c3d9d8af92347760b12eba3caf4004
+        with:
+          sdk: given
+          target: ${{ matrix.target }}
+          bindings-ref: 1605f500d053f8de122bf5c7dc6d17c24866e02e
+          combine: true
+
+  package:
+    name: Verify and combine Windows + Android
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Combine platform packages
+        id: combine
+        uses: geode-sdk/build-geode-mod/combine@dce36b35e1c3d9d8af92347760b12eba3caf4004
+        with:
+          delete-artifacts: false
+          zstd: false
+          optimize-pngs: false
+      - name: Verify complete mod
+        env:
+          BUILD_OUTPUT: ${{ steps.combine.outputs.build-output }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, zipfile, json
+          path = pathlib.Path(os.environ["BUILD_OUTPUT"]) / "xkdnfh.hanguldash.geode"
+          with zipfile.ZipFile(path) as z:
+              names = z.namelist()
+              assert z.testzip() is None, "Corrupt package"
+              for suffix in (".dll", ".android32.so", ".android64.so"):
+                  assert any(n.endswith(suffix) for n in names), f"Missing {suffix}"
+              assert any(n.endswith("Hangul.fnt") for n in names), "Missing Hangul bitmap font"
+              mod = json.loads(z.read("mod.json"))
+              assert mod["id"] == "xkdnfh.hanguldash"
+              assert mod["gd"]["win"] == mod["gd"]["android"] == "2.2081"
+              print(f"Verified {path.name}: Windows, Android32, Android64")
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: HangulDash-multiplatform
+          path: ${{ steps.combine.outputs.build-output }}/xkdnfh.hanguldash.geode
+          if-no-files-found: error

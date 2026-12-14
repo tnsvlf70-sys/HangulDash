@@ -1,12 +1,16 @@
 {
   "geode": "5.11.2",
   "gd": {
-    "win": "2.2081"
+    "win": "2.2081",
+    "android": "2.2081"
   },
   "id": "xkdnfh.hanguldash",
   "name": "HangulDash",
-  "tags": ["interface", "offline"],
-  "version": "v1.0.2",
+  "tags": [
+    "interface",
+    "offline"
+  ],
+  "version": "v1.0.3",
   "developer": "xkdnfh",
   "description": "Korean translation for selected Geometry Dash menus.",
   "resources": {

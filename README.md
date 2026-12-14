@@ -1,8 +1,14 @@
-# HangulDash v1.0.1 (한국어 모드)
+# HangulDash v1.0.3 (한국어 모드)
 
-Geometry Dash 2.2081 / Geode SDK 5.11.2 / Windows x64를 대상으로 만든 한국어 UI 모드 소스입니다.
+Geometry Dash 2.2081 / Geode SDK 5.11.2 / Windows x64 / Android ARM64·ARMv7를 대상으로 하는 한국어 UI 모드 소스입니다.
 
-## 설치 및 빌드
+## Android 설치 (테스트 빌드)
+- Geometry Dash 2.2081 및 호환되는 Android용 Geode(5.11.2)가 필요합니다.
+- GitHub Actions의 성공한 `Build HangulDash` 실행에서 `HangulDash-multiplatform` 아티팩트를 내려받고 ZIP을 풀어 `xkdnfh.hanguldash.geode`를 가져옵니다.
+- Geode의 모드 관리 화면에서 로컬 파일 가져오기 기능 또는 Geode 모드 폴더를 사용해 설치합니다. 다른 버전의 HangulDash는 먼저 제거하세요.
+- Android 빌드와 실제 기기에서의 표시·터치 동작은 별도 검증이 필요합니다. iOS는 이번 버전의 지원 대상이 아닙니다.
+
+## Windows 설치 및 빌드
 1. ZIP 압축을 풉니다. 경로 문제를 피하려면 가능한 한 영문 경로(예: `C:\GDMods\HangulDash_v1.0.1_source`)를 사용하세요.
 2. 압축을 푼 폴더에서 PowerShell을 열고 `geode build`를 실행합니다. Geode SDK 환경 변수와 CLI, C++ 컴파일러, CMake가 설정되어 있어야 합니다.
 3. 성공하면 `build\xkdnfh.hanguldash.geode`를 확인하세요. 실제 빌드에서 표시된 파일 위치를 우선합니다.
@@ -21,7 +27,7 @@ Geometry Dash 2.2081 / Geode SDK 5.11.2 / Windows x64를 대상으로 만든 한
 ## 문제 발생 시
 빌드 설정 오류가 반복되면 CMake 오류 위쪽의 Geode CLI 오류 메시지를 확인해주세요. v1.0.1은 NodeIDs 다운로드 의존성을 제거했습니다. 기존 빌드 폴더를 재사용하지 말고 새 폴더에서 빌드하세요.
 
-이 환경에서는 Windows Geode SDK를 이용한 실제 컴파일 및 인게임 테스트를 하지 못했습니다. 소스, 폰트 문자 범위 및 설정 파일을 검증한 초기 버전입니다. 빌드 오류가 있으면 PowerShell 오류 내용을 공유하세요. 게임 실행 문제가 있으면 게임을 종료하고 `geode\mods\xkdnfh.hanguldash.geode`만 제거한 뒤 다시 실행하세요.
+이 환경에서는 Android 실기기 및 Windows 인게임 테스트를 하지 못했습니다. 소스, 폰트 문자 범위 및 설정 파일을 검증한 초기 버전입니다. 빌드 오류가 있으면 PowerShell 오류 내용을 공유하세요. 게임 실행 문제가 있으면 게임을 종료하고 `geode\mods\xkdnfh.hanguldash.geode`만 제거한 뒤 다시 실행하세요.
 
 ## 소스 수정
 - `src/translations.inc`: 영어 -> 한국어 대응표

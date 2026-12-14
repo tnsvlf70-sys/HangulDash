@@ -3,8 +3,6 @@ name: Build HangulDash
 on:
   push:
     branches: [main, android-support-v1.0.3]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -32,6 +30,8 @@ jobs:
           sdk: given
           target: ${{ matrix.target }}
           bindings-ref: 1605f500d053f8de122bf5c7dc6d17c24866e02e
+          # Build the code generator from the pinned bindings; latest binaries target newer SDKs.
+          configure-args: -DSKIP_BUILDING_CODEGEN=OFF
           combine: true
 
   package:
